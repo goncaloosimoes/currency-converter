@@ -1,30 +1,26 @@
 :root {
   --bg: #f6f6f4;
-  --surface: #ffffff;
+  --surface: #fff;
   --surface-subtle: #f1f0ec;
   --surface-hover: #e8e6e0;
   --ink: #161615;
   --secondary: #575652;
   --muted: #6e6c66;
-  --line: rgba(22, 22, 21, 0.08);
-  --line-strong: rgba(22, 22, 21, 0.15);
+  --line: rgb(22 22 21 / 8%);
+  --line-strong: rgb(22 22 21 / 15%);
   --accent: #0d6b58;
-  --accent-soft: rgba(13, 107, 88, 0.08);
-  --accent-ring: rgba(13, 107, 88, 0.18);
+  --accent-soft: rgb(13 107 88 / 8%);
+  --accent-ring: rgb(13 107 88 / 18%);
   --danger: #c92a2a;
-  --danger-soft: rgba(201, 42, 42, 0.06);
-  --danger-ring: rgba(201, 42, 42, 0.16);
+  --danger-soft: rgb(201 42 42 / 6%);
+  --danger-ring: rgb(201 42 42 / 16%);
   --ok: #15803d;
   --warn: #b45309;
-  --shadow-instrument:
-    0 1px 2px rgba(22, 22, 21, 0.04),
-    0 12px 32px rgba(22, 22, 21, 0.04);
-  --shadow-popover:
-    0 4px 12px rgba(22, 22, 21, 0.07),
-    0 20px 44px rgba(22, 22, 21, 0.12);
+  --shadow-instrument: 0 1px 2px rgb(22 22 21 / 4%), 0 12px 32px rgb(22 22 21 / 4%);
+  --shadow-popover: 0 4px 12px rgb(22 22 21 / 7%), 0 20px 44px rgb(22 22 21 / 12%);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,22 +32,18 @@
     --ink: #ededef;
     --secondary: #a1a3ac;
     --muted: #868994;
-    --line: rgba(237, 237, 239, 0.08);
-    --line-strong: rgba(237, 237, 239, 0.15);
+    --line: rgb(237 237 239 / 8%);
+    --line-strong: rgb(237 237 239 / 15%);
     --accent: #34c496;
-    --accent-soft: rgba(52, 196, 150, 0.1);
-    --accent-ring: rgba(52, 196, 150, 0.22);
+    --accent-soft: rgb(52 196 150 / 10%);
+    --accent-ring: rgb(52 196 150 / 22%);
     --danger: #f87171;
-    --danger-soft: rgba(248, 113, 113, 0.09);
-    --danger-ring: rgba(248, 113, 113, 0.2);
+    --danger-soft: rgb(248 113 113 / 9%);
+    --danger-ring: rgb(248 113 113 / 20%);
     --ok: #4ade80;
     --warn: #fbbf24;
-    --shadow-instrument:
-      inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      0 14px 36px rgba(0, 0, 0, 0.35);
-    --shadow-popover:
-      0 0 0 1px var(--line-strong),
-      0 24px 48px rgba(0, 0, 0, 0.55);
+    --shadow-instrument: inset 0 1px 0 rgb(255 255 255 / 3%), 0 14px 36px rgb(0 0 0 / 35%);
+    --shadow-popover: 0 0 0 1px var(--line-strong), 0 24px 48px rgb(0 0 0 / 55%);
   }
 }
 
@@ -62,7 +54,7 @@
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -158,12 +150,6 @@ body {
     border-color 140ms var(--ease);
 }
 
-.status-btn:hover:not(:disabled) {
-  color: var(--ink);
-  background: var(--surface-subtle);
-  border-color: var(--line);
-}
-
 .status-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -171,6 +157,12 @@ body {
 
 .status-btn:disabled {
   cursor: default;
+}
+
+.status-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-color: var(--line);
 }
 
 .status-dot {
@@ -198,15 +190,17 @@ body {
   width: 14px;
   height: 14px;
   color: var(--muted);
-  transition: transform 240ms var(--ease), color 140ms var(--ease);
-}
-
-.status-btn:hover:not(:disabled) .status-refresh {
-  color: var(--ink);
+  transition:
+    transform 240ms var(--ease),
+    color 140ms var(--ease);
 }
 
 .status-btn[data-state="loading"] .status-refresh {
   animation: spin 1s linear infinite;
+}
+
+.status-btn:hover:not(:disabled) .status-refresh {
+  color: var(--ink);
 }
 
 /* -------------------------------- Banner -------------------------------- */
@@ -250,12 +244,14 @@ body {
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  color: #ffffff;
+  color: #fff;
   background: var(--danger);
   border: 0;
   border-radius: 6px;
   cursor: pointer;
-  transition: opacity 140ms var(--ease), transform 120ms var(--ease);
+  transition:
+    opacity 140ms var(--ease),
+    transform 120ms var(--ease);
 }
 
 .retry-btn:hover {
@@ -392,7 +388,9 @@ body {
   letter-spacing: -0.02em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  transition: font-size 140ms var(--ease), color 140ms var(--ease);
+  transition:
+    font-size 140ms var(--ease),
+    color 140ms var(--ease);
 }
 
 .result-value.is-long {
@@ -438,15 +436,6 @@ body {
     transform 120ms var(--ease);
 }
 
-.currency-trigger:hover:not(:disabled) {
-  background: var(--surface-hover);
-  border-color: var(--line-strong);
-}
-
-.currency-trigger:active:not(:disabled) {
-  transform: scale(0.985);
-}
-
 .currency-trigger:focus-visible,
 .currency-trigger[aria-expanded="true"] {
   outline: none;
@@ -457,6 +446,15 @@ body {
 .currency-trigger:disabled {
   opacity: 0.55;
   cursor: wait;
+}
+
+.currency-trigger:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+.currency-trigger:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .currency-badge {
@@ -511,7 +509,9 @@ body {
   width: 16px;
   height: 16px;
   color: var(--muted);
-  transition: transform 160ms var(--ease), color 140ms var(--ease);
+  transition:
+    transform 160ms var(--ease),
+    color 140ms var(--ease);
 }
 
 .currency-trigger[aria-expanded="true"] .chevron {
@@ -556,16 +556,6 @@ body {
   transition: transform 280ms var(--ease);
 }
 
-.swap-btn:hover:not(:disabled) {
-  color: var(--ink);
-  background: var(--surface-subtle);
-  border-color: var(--line-strong);
-}
-
-.swap-btn:active:not(:disabled) {
-  transform: translateY(-50%) scale(0.95);
-}
-
 .swap-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -575,6 +565,16 @@ body {
   opacity: 0.45;
   cursor: default;
   pointer-events: none;
+}
+
+.swap-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+.swap-btn:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
 }
 
 /* Copy Button */
@@ -610,16 +610,6 @@ body {
   display: none;
 }
 
-.copy-btn:hover:not(:disabled) {
-  color: var(--ink);
-  background: var(--surface-subtle);
-  border-color: var(--line-strong);
-}
-
-.copy-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
 .copy-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -628,6 +618,16 @@ body {
 .copy-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.copy-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+.copy-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .copy-btn.is-done {
@@ -734,10 +734,24 @@ body {
   color: var(--muted);
 }
 
+.pair-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pair-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .pair-btn:hover:not(:disabled) {
   color: var(--ink);
   background: var(--surface-subtle);
   border-color: var(--line-strong);
+}
+
+.pair-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .pair-btn.is-active {
@@ -748,20 +762,6 @@ body {
 
 .pair-btn.is-active svg {
   color: var(--accent);
-}
-
-.pair-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.pair-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.pair-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 
 /* History Block */
@@ -790,7 +790,9 @@ body {
   border: 0;
   border-radius: 6px;
   cursor: pointer;
-  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+  transition:
+    color 140ms var(--ease),
+    background-color 140ms var(--ease);
 }
 
 .text-btn:hover {
@@ -902,7 +904,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(17, 18, 20, 0.28);
+  background: rgb(17 18 20 / 28%);
   opacity: 0;
   transition: opacity 180ms var(--ease);
 }
@@ -929,7 +931,9 @@ body {
   overflow: hidden;
   opacity: 0;
   transform: translateY(6px) scale(0.99);
-  transition: opacity 160ms var(--ease), transform 180ms var(--ease);
+  transition:
+    opacity 160ms var(--ease),
+    transform 180ms var(--ease);
 }
 
 .currency-popover.is-open {
@@ -955,7 +959,9 @@ body {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
   border-radius: 8px;
-  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+  transition:
+    border-color 140ms var(--ease),
+    background-color 140ms var(--ease);
 }
 
 .search-wrap:focus-within {
@@ -987,7 +993,7 @@ body {
 }
 
 .search-input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
+  appearance: none;
 }
 
 .keycap {
@@ -1109,11 +1115,13 @@ body {
   text-align: center;
   background: var(--ink);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 8px);
-  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+  transition:
+    opacity 160ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .toast.is-visible {
@@ -1139,6 +1147,7 @@ body {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1152,15 +1161,31 @@ body {
 }
 
 @keyframes shake {
-  10%, 90% { transform: translateX(-1px); }
-  20%, 80% { transform: translateX(2px); }
-  30%, 50%, 70% { transform: translateX(-3px); }
-  40%, 60% { transform: translateX(3px); }
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translateX(-3px);
+  }
+
+  40%,
+  60% {
+    transform: translateX(3px);
+  }
 }
 
 /* ------------------------------ Responsive ------------------------------ */
 
-@media (max-width: 560px) {
+@media (width <= 560px) {
   body {
     justify-content: flex-start;
     padding: 20px 16px 32px;
@@ -1188,7 +1213,7 @@ body {
     gap: 8px;
   }
 
-  .currency-badge {
+  .currency-trigger .currency-badge {
     width: 28px;
     height: 28px;
     font-size: 12px;
@@ -1217,10 +1242,7 @@ body {
   }
 
   .currency-popover {
-    left: 12px !important;
-    right: 12px !important;
-    top: auto !important;
-    bottom: 12px !important;
+    inset: auto 12px 12px !important;
     width: auto;
     max-height: 72svh;
     border-radius: 16px;

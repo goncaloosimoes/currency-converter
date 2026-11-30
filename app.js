@@ -57,7 +57,6 @@
   ];
 
   const els = {
-    form: document.getElementById("converter"),
     amount: document.getElementById("amount"),
     amountWrap: document.getElementById("amount-wrap"),
     amountSymbol: document.getElementById("amount-symbol"),
@@ -478,8 +477,7 @@
       state.from = codes.includes(DEFAULT_FROM) ? DEFAULT_FROM : codes[0];
     }
     if (!codes.includes(state.to)) {
-      const preferred =
-        codes.includes(DEFAULT_TO) && DEFAULT_TO !== state.from ? DEFAULT_TO : null;
+      const preferred = codes.includes(DEFAULT_TO) && DEFAULT_TO !== state.from ? DEFAULT_TO : null;
       state.to = preferred ?? codes.find((code) => code !== state.from) ?? codes[0];
     }
 
@@ -500,7 +498,10 @@
       els.fromBadge.classList.toggle("is-code", badge.isCode);
       els.fromCode.textContent = fromMeta.code;
       els.fromName.textContent = fromMeta.name;
-      els.fromTrigger.setAttribute("aria-label", `Source currency: ${fromMeta.code}, ${fromMeta.name}`);
+      els.fromTrigger.setAttribute(
+        "aria-label",
+        `Source currency: ${fromMeta.code}, ${fromMeta.name}`
+      );
       els.amountSymbol.textContent = fromMeta.symbol;
     }
 
@@ -510,7 +511,10 @@
       els.toBadge.classList.toggle("is-code", badge.isCode);
       els.toCode.textContent = toMeta.code;
       els.toName.textContent = toMeta.name;
-      els.toTrigger.setAttribute("aria-label", `Destination currency: ${toMeta.code}, ${toMeta.name}`);
+      els.toTrigger.setAttribute(
+        "aria-label",
+        `Destination currency: ${toMeta.code}, ${toMeta.name}`
+      );
       els.resultSymbol.textContent = toMeta.symbol;
     }
   }
@@ -718,10 +722,7 @@
       rateText.textContent = `1 ${item.from} = ${rateFormat.format(item.rate)} ${item.to}`;
 
       btn.append(amounts, rateText);
-      btn.setAttribute(
-        "aria-label",
-        `Restore ${item.amount} ${item.from} to ${item.to}`
-      );
+      btn.setAttribute("aria-label", `Restore ${item.amount} ${item.from} to ${item.to}`);
       btn.addEventListener("click", () => {
         if (!state.populated) return;
         els.amount.value = String(item.amount);
@@ -1073,12 +1074,6 @@
 
   /* --------------------------------- events ------------------------------- */
 
-  els.form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    update();
-    recordHistoryEntry();
-  });
-
   els.amountWrap.addEventListener("click", (event) => {
     if (!event.target.closest("button")) {
       els.amount.focus();
@@ -1086,6 +1081,13 @@
   });
 
   els.amount.addEventListener("input", handleAmountInput);
+  els.amount.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      update();
+      recordHistoryEntry();
+    }
+  });
   els.amount.addEventListener("blur", () => {
     const raw = els.amount.value.trim();
     if (raw !== els.amount.value) {

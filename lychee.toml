@@ -1,0 +1,13 @@
+# Lychee link checker configuration
+max_concurrency = 8
+timeout = 20
+accept = [200, 204, 206, 429]
+
+# Ignore API endpoints, local dev examples, and data URIs
+exclude = [
+  "^https://open\\.er-api\\.com",
+  "^https://api\\.frankfurter\\.dev",
+  "^https?://localhost",
+  "^https?://127\\.0\\.0\\.1",
+  "^data:",
+]

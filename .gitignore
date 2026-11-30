@@ -1,0 +1,9 @@
+node_modules/
+.lighthouseci/
+.lhci-dist/
+playwright-report/
+test-results/
+_site/
+.lycheecache
+npm-debug.log*
+.DS_Store

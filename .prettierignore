@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+.lighthouseci/
+.lhci-dist/
+playwright-report/
+test-results/
+_site/
