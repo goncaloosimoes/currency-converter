@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <meta name="description" content="Convert between 160+ currencies using live exchange rates. Type an amount and get the converted value instantly." />
+  <meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080c15" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231769aa'/%3E%3Cpath d='M7 9h9m0 0-3-3m3 3-3 3M17 15H8m0 0 3-3m-3 3 3 3' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <main class="card">
+      <header class="card-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 7h13" />
+              <path d="m17 3 4 4-4 4" />
+              <path d="M17 17H4" />
+              <path d="m7 21-4-4 4-4" />
+            </svg>
+          </span>
+          <div>
+            <h1>Currency Converter</h1>
+            <p class="subtitle">Live mid-market rates, converted as you type.</p>
+          </div>
+        </div>
+        <button id="status" class="status" type="button" data-state="loading" aria-label="Refresh exchange rates" title="Refresh exchange rates">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Fetching rates…</span>
+        </button>
+      </header>
+
+      <div id="banner" class="banner" role="alert" hidden>
+        <span id="banner-text">Couldn't load exchange rates. Check your connection and try again.</span>
+        <button id="retry" class="retry" type="button">Retry</button>
+      </div>
+
+      <form id="converter" novalidate>
+        <div class="field">
+          <div class="label-row">
+            <label class="label" for="amount">Amount</label>
+            <span class="hint">Max 9 digits</span>
+          </div>
+          <div class="amount-wrap" id="amount-wrap">
+            <span class="amount-symbol" id="amount-symbol" aria-hidden="true">$</span>
+            <input
+              id="amount"
+              name="amount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="0.00"
+              value="100"
+              aria-describedby="amount-error"
+            />
+          </div>
+          <p class="field-error" id="amount-error" role="alert"></p>
+        </div>
+
+        <div class="currencies">
+          <div class="field">
+            <label class="label" for="from">From</label>
+            <div class="select-wrap">
+              <select id="from" name="from" disabled>
+                <option>Loading…</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="swap" class="swap" type="button" aria-label="Swap currencies" title="Swap currencies" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 4v16" />
+              <path d="m4 8 4-4 4 4" />
+              <path d="M16 20V4" />
+              <path d="m20 16-4 4-4-4" />
+            </svg>
+          </button>
+
+          <div class="field">
+            <label class="label" for="to">To</label>
+            <div class="select-wrap">
+              <select id="to" name="to" disabled>
+                <option>Loading…</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <span class="result-label">Converted amount</span>
+          <div class="result-row">
+            <div class="result-main">
+              <output id="result" class="result-value" for="amount from to">—</output>
+              <span id="result-code" class="result-code" hidden></span>
+            </div>
+            <button id="copy" class="copy" type="button" aria-label="Copy converted amount" title="Copy result" disabled>
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 12.5 5 5L20 6.5" />
+              </svg>
+            </button>
+          </div>
+          <p class="rate-line" id="rate-line">Enter an amount to convert.</p>
+        </div>
+      </form>
+
+      <p class="meta-line" id="meta-line">Fetching latest exchange rates…</p>
+    </main>
+
+    <footer class="page-footer">
+      <p>Built with vanilla HTML, CSS &amp; JavaScript · No API key required</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">This currency converter needs JavaScript enabled to fetch live exchange rates.</p>
+  </noscript>
+</body>
+</html>
