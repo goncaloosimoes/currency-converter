@@ -1,14 +1,4 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark_mode_256.jpg" />
-    <img
-      src="assets/logo_light_mode_256.jpg"
-      width="40"
-      height="40"
-      alt=""
-      align="middle"
-    />
-  </picture>
   Currency Converter
 </h1>
 
