@@ -60,6 +60,7 @@
     shell: document.querySelector(".shell"),
     amount: document.getElementById("amount"),
     amountWrap: document.getElementById("amount-wrap"),
+    amountClear: document.getElementById("amount-clear"),
     amountSymbol: document.getElementById("amount-symbol"),
     amountError: document.getElementById("amount-error"),
     amountErrorText: document.getElementById("amount-error-text"),
@@ -572,6 +573,11 @@
     setAmountError(error);
 
     els.amount.classList.toggle("is-long", els.amount.value.trim().length >= 10);
+    els.amountWrap.classList.toggle(
+      "is-near-limit",
+      els.amount.value.split(".")[0].length >= MAX_DIGITS - 2
+    );
+    els.amountClear.hidden = els.amount.value.length === 0;
 
     if (state.populated) {
       syncTriggers();
@@ -587,6 +593,7 @@
       els.rateLine.textContent =
         state.status === "error" ? "Exchange rates unavailable" : "Loading exchange rates…";
       els.copy.disabled = true;
+      els.result.disabled = true;
       ui.copyValue = null;
       return;
     }
@@ -599,6 +606,7 @@
         ? "Fix the amount to see a conversion"
         : "Enter an amount to convert";
       els.copy.disabled = true;
+      els.result.disabled = true;
       ui.copyValue = null;
       return;
     }
@@ -611,6 +619,7 @@
       els.result.classList.remove("is-long");
       els.rateLine.textContent = "This currency isn't supported right now";
       els.copy.disabled = true;
+      els.result.disabled = true;
       ui.copyValue = null;
       return;
     }
@@ -620,6 +629,7 @@
     const formatted = moneyFormat.format(converted);
 
     els.result.textContent = formatted;
+    els.result.disabled = false;
     els.result.classList.remove("is-muted");
     els.result.classList.toggle("is-long", formatted.length >= 11);
     els.copy.disabled = false;
@@ -1183,6 +1193,7 @@
   });
 
   els.amount.addEventListener("input", handleAmountInput);
+  els.amount.addEventListener("focus", () => els.amount.select());
   els.amount.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
@@ -1197,6 +1208,12 @@
       update();
     }
     recordHistoryEntry();
+  });
+
+  els.amountClear.addEventListener("click", () => {
+    els.amount.value = "";
+    handleAmountInput();
+    els.amount.focus({ preventScroll: true });
   });
 
   els.fromTrigger.addEventListener("click", () => openPopover("from"));

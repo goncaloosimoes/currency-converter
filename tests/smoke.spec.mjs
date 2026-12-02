@@ -61,3 +61,29 @@ test("enforces the 9-digit limit with a toast notice", async ({ page }) => {
   await expect(page.locator("#amount")).toHaveValue("123456789");
   await expect(page.locator("#toast")).toContainText("Maximum 9 digits allowed.");
 });
+
+test("selects the amount on focus and clears it without losing focus", async ({ page }) => {
+  const amount = page.locator("#amount");
+  await amount.focus();
+  await expect
+    .poll(() => amount.evaluate((input) => input.selectionEnd - input.selectionStart))
+    .toBe(3);
+
+  await page.locator("#amount-clear").click();
+  await expect(amount).toHaveValue("");
+  await expect(amount).toBeFocused();
+  await expect(page.locator("#amount-clear")).toBeHidden();
+});
+
+test("copies the result when its value is activated", async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async () => {} },
+    });
+  });
+
+  await page.locator("#result").click();
+  await expect(page.locator("#toast")).toHaveText("Copied to clipboard");
+  await expect(page.locator("#copy")).toHaveAttribute("aria-label", "Copied");
+});

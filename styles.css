@@ -411,6 +411,7 @@ main {
 .result-value {
   display: block;
   min-width: 0;
+  appearance: none;
   padding: 4px 0;
   overflow-wrap: anywhere;
   font-family: var(--font-sans);
@@ -419,10 +420,24 @@ main {
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--ink);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
   font-variant-numeric: tabular-nums;
   transition:
     font-size 140ms var(--ease),
     color 140ms var(--ease);
+}
+
+.result-value:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.result-value:disabled {
+  cursor: default;
 }
 
 .result-value.is-long {
@@ -1478,6 +1493,15 @@ body.has-popover-open .toast.is-visible {
     margin-bottom: 8px;
   }
 
+  .pane-hint {
+    display: none;
+  }
+
+  .pane-from:focus-within .pane-hint,
+  .pane-from.is-near-limit .pane-hint {
+    display: block;
+  }
+
   .copy-btn {
     height: 44px;
     min-width: 44px;
@@ -1485,26 +1509,91 @@ body.has-popover-open .toast.is-visible {
   }
 
   .result-value {
-    appearance: none;
     padding: 4px 0;
-    text-align: left;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-  }
-
-  .result-value:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  .result-value:disabled {
-    cursor: default;
+    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    letter-spacing: -0.01em;
   }
 
   .result-value:active:not(:disabled) {
     color: var(--accent);
+  }
+
+  .value-field {
+    gap: 4px;
+  }
+
+  #amount {
+    flex: 1 1 auto;
+    width: 0;
+    font-size: clamp(1.125rem, 5.2vw, 1.5625rem);
+    letter-spacing: -0.01em;
+  }
+
+  #amount.is-long {
+    font-size: clamp(1.125rem, 4.8vw, 1.375rem);
+  }
+
+  .result-value.is-long {
+    font-size: clamp(1.125rem, 4.8vw, 1.375rem);
+  }
+
+  .currency-prefix {
+    font-size: 18px;
+  }
+
+  .amount-clear {
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--secondary);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .amount-clear[hidden] {
+    display: none;
+  }
+
+  .amount-clear svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .amount-clear:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .amount-clear:active {
+    color: var(--ink);
+    background: var(--surface-subtle);
+  }
+
+  .currency-trigger {
+    min-width: 80px;
+    max-width: 112px;
+    min-height: 48px;
+    height: 48px;
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .currency-trigger .currency-badge {
+    display: none;
+  }
+
+  .currency-code {
+    font-size: 13px;
+  }
+
+  .chevron {
+    width: 14px;
+    height: 14px;
   }
 
   .swap-btn {
