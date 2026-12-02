@@ -213,13 +213,14 @@
     };
     const ariaLabels = {
       loading: "Fetching exchange rates",
-      live: "Live exchange rates — click to refresh",
-      cached: "Saved exchange rates — click to refresh",
-      error: "Exchange rates offline — click to retry",
+      live: "Live exchange rates — activate to refresh",
+      cached: "Saved exchange rates from cache — activate to refresh",
+      error: "Exchange rates offline — activate to retry",
     };
     els.status.dataset.state = status;
     els.statusText.textContent = labels[status] ?? labels.loading;
     els.status.setAttribute("aria-label", ariaLabels[status] ?? "Refresh exchange rates");
+    els.status.title = ariaLabels[status] ?? "Refresh exchange rates";
   }
 
   function showToast(message) {
@@ -612,6 +613,7 @@
         state.status === "error" ? "Exchange rates unavailable" : "Loading exchange rates…";
       els.copy.disabled = true;
       els.result.disabled = true;
+      els.result.setAttribute("aria-label", "Copy converted amount");
       ui.copyValue = null;
       return;
     }
@@ -625,6 +627,7 @@
         : "Enter an amount to convert";
       els.copy.disabled = true;
       els.result.disabled = true;
+      els.result.setAttribute("aria-label", "Copy converted amount");
       ui.copyValue = null;
       return;
     }
@@ -638,6 +641,7 @@
       els.rateLine.textContent = "This currency isn't supported right now";
       els.copy.disabled = true;
       els.result.disabled = true;
+      els.result.setAttribute("aria-label", "Copy converted amount");
       ui.copyValue = null;
       return;
     }
@@ -648,6 +652,7 @@
 
     els.result.textContent = formatted;
     els.result.disabled = false;
+    els.result.setAttribute("aria-label", `Copy ${formatted} converted amount`);
     els.result.classList.remove("is-muted");
     els.result.classList.toggle("is-long", formatted.length >= 11);
     els.copy.disabled = false;

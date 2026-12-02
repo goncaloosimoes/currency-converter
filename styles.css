@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark;
+
   --bg: #f6f6f4;
   --surface: #fff;
   --surface-subtle: #f1f0ec;
@@ -380,6 +382,10 @@ main {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   user-select: none;
+}
+
+.amount-clear {
+  display: none;
 }
 
 #amount {
@@ -804,6 +810,10 @@ main {
   width: 12px;
   height: 12px;
   color: var(--muted);
+}
+
+.pair-check {
+  display: none;
 }
 
 .pair-btn:focus-visible {
@@ -1467,8 +1477,8 @@ body.has-popover-open .toast.is-visible {
     height: 14px;
   }
 
-  .pair-btn:not(.is-active) .pair-check {
-    display: none;
+  .pair-btn.is-active .pair-check {
+    display: block;
   }
 
   .pair-btn.is-active {
@@ -1487,6 +1497,13 @@ body.has-popover-open .toast.is-visible {
 
   .history-rate {
     flex-basis: 100%;
+  }
+
+  .history-empty {
+    padding: 0;
+    font-size: 12px;
+    line-height: 18px;
+    border-top: 0;
   }
 
   .currency-popover {
@@ -1510,7 +1527,28 @@ body.has-popover-open .toast.is-visible {
   }
 }
 
-@media (width <= 480px) {
+@media (width <= 480px), (pointer: coarse) and (height <= 500px) and (orientation: landscape) {
+  body {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .app-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .status-btn {
+    min-height: 44px;
+    height: 44px;
+  }
+
   .pane-top {
     min-height: 44px;
     margin-bottom: 8px;
@@ -1518,6 +1556,10 @@ body.has-popover-open .toast.is-visible {
 
   .pane-hint {
     display: none;
+  }
+
+  .pair-list {
+    gap: 8px;
   }
 
   .pane-from:focus-within .pane-hint,
@@ -1532,6 +1574,7 @@ body.has-popover-open .toast.is-visible {
   }
 
   .result-value {
+    min-height: 44px;
     padding: 4px 0;
     font-size: clamp(1.25rem, 5.5vw, 1.75rem);
     letter-spacing: -0.01em;
@@ -1542,18 +1585,19 @@ body.has-popover-open .toast.is-visible {
   }
 
   .value-field {
-    gap: 4px;
+    gap: 8px;
   }
 
   #amount {
     flex: 1 1 auto;
     width: 0;
+    min-height: 44px;
     font-size: clamp(1.125rem, 5.2vw, 1.5625rem);
     letter-spacing: -0.01em;
   }
 
   #amount.is-long {
-    font-size: clamp(1.125rem, 4.8vw, 1.375rem);
+    font-size: clamp(0.8125rem, 3.8vw, 1rem);
   }
 
   .result-value.is-long {

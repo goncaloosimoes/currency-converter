@@ -63,6 +63,7 @@ test("enforces the 9-digit limit with a toast notice", async ({ page }) => {
 });
 
 test("selects the amount on focus and clears it without losing focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   const amount = page.locator("#amount");
   await amount.focus();
   await expect
