@@ -108,6 +108,7 @@ test("uses the desktop split layout without overflowing on long amounts", async 
   await page.setViewportSize({ width: 1024, height: 900 });
   await expect(page.locator("#converter")).toHaveCSS("display", "grid");
   await expect(page.locator(".secondary-band")).toHaveCSS("display", "grid");
+  await expect(page.locator("#swap svg")).toHaveCSS("rotate", "90deg");
 
   await page.locator("#amount").fill("123456789.99");
   await expect(page.locator("#result")).toHaveText("113,580,246.79");

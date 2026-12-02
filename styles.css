@@ -1462,6 +1462,10 @@ body.has-popover-open .toast.is-visible {
       0 0 0 5px var(--line);
   }
 
+  .swap-btn svg {
+    rotate: 90deg;
+  }
+
   .swap-btn:active:not(:disabled) {
     transform: translate(-50%, -50%) scale(0.95);
   }

@@ -2,7 +2,9 @@
 
 A client-side currency converter built with vanilla HTML, CSS, and JavaScript. It needs no build step or runtime dependencies.
 
-[![CI](https://github.com/goncaloosimoes/currency-conversor/actions/workflows/ci.yml/badge.svg)](https://github.com/goncaloosimoes/currency-conversor/actions/workflows/ci.yml)
+[Open Currency Converter](https://goncaloosimoes.github.io/currency-converter/)
+
+[![CI](https://github.com/goncaloosimoes/currency-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/goncaloosimoes/currency-converter/actions/workflows/ci.yml)
 
 ## Features
 
