@@ -57,10 +57,12 @@
   ];
 
   const els = {
+    shell: document.querySelector(".shell"),
     amount: document.getElementById("amount"),
     amountWrap: document.getElementById("amount-wrap"),
     amountSymbol: document.getElementById("amount-symbol"),
     amountError: document.getElementById("amount-error"),
+    amountErrorText: document.getElementById("amount-error-text"),
     fromTrigger: document.getElementById("from-trigger"),
     fromBadge: document.getElementById("from-badge"),
     fromCode: document.getElementById("from-code"),
@@ -88,7 +90,9 @@
     popover: document.getElementById("currency-popover"),
     popoverBackdrop: document.getElementById("popover-backdrop"),
     popoverTitle: document.getElementById("popover-title"),
+    popoverClose: document.getElementById("popover-close"),
     currencySearch: document.getElementById("currency-search"),
+    currencyStatus: document.getElementById("currency-status"),
     currencyList: document.getElementById("currency-list"),
     toast: document.getElementById("toast"),
   };
@@ -116,6 +120,9 @@
     copyTimer: null,
     historyTimer: null,
     closeTimer: null,
+    statusTimer: null,
+    typeAheadTimer: null,
+    typeAhead: "",
     activeTarget: null, // "from" | "to" | null
     activeOptionIndex: -1,
     visibleOptions: [],
@@ -224,7 +231,7 @@
 
   function setAmountError(message) {
     const invalid = Boolean(message);
-    els.amountError.textContent = message;
+    els.amountErrorText.textContent = message;
     els.amountError.hidden = !invalid;
     els.amountWrap.classList.toggle("is-invalid", invalid);
     els.amount.setAttribute("aria-invalid", String(invalid));
@@ -498,10 +505,6 @@
       els.fromBadge.classList.toggle("is-code", badge.isCode);
       els.fromCode.textContent = fromMeta.code;
       els.fromName.textContent = fromMeta.name;
-      els.fromTrigger.setAttribute(
-        "aria-label",
-        `Source currency: ${fromMeta.code}, ${fromMeta.name}`
-      );
       els.amountSymbol.textContent = fromMeta.symbol;
     }
 
@@ -511,10 +514,6 @@
       els.toBadge.classList.toggle("is-code", badge.isCode);
       els.toCode.textContent = toMeta.code;
       els.toName.textContent = toMeta.name;
-      els.toTrigger.setAttribute(
-        "aria-label",
-        `Destination currency: ${toMeta.code}, ${toMeta.name}`
-      );
       els.resultSymbol.textContent = toMeta.symbol;
     }
   }
@@ -666,11 +665,13 @@
 
       const fromSpan = document.createElement("span");
       fromSpan.textContent = from;
+      const srArrow = document.createElement("span");
+      srArrow.className = "sr-only";
+      srArrow.textContent = " to ";
       const toSpan = document.createElement("span");
       toSpan.textContent = to;
 
-      btn.append(fromSpan, createArrowSvg(), toSpan);
-      btn.setAttribute("aria-label", `Convert ${from} to ${to}`);
+      btn.append(fromSpan, createArrowSvg(), srArrow, toSpan);
       btn.addEventListener("click", () => {
         if (!state.populated) return;
         state.from = from;
@@ -856,17 +857,26 @@
       return btn;
     }
 
-    function appendGroup(label, codes) {
+    function appendGroup(label, codes, groupKey) {
       if (codes.length === 0) return;
+      const group = document.createElement("div");
+      group.setAttribute("role", "group");
+      const headingId = `group-${groupKey}`;
+      group.setAttribute("aria-labelledby", headingId);
+
       const heading = document.createElement("div");
+      heading.id = headingId;
       heading.className = "list-group-label";
+      heading.setAttribute("role", "presentation");
       heading.textContent = label;
-      fragment.appendChild(heading);
+      group.appendChild(heading);
 
       for (const code of codes) {
         const option = buildOption(code);
-        if (option) fragment.appendChild(option);
+        if (option) group.appendChild(option);
       }
+
+      fragment.appendChild(group);
     }
 
     if (!trimmed) {
@@ -875,9 +885,9 @@
         (c) => state.currencies.has(c) && !recent.includes(c)
       );
 
-      appendGroup("Recent", recent);
-      appendGroup("Popular", popular);
-      appendGroup("All currencies", state.codes);
+      appendGroup("Recent", recent, "recent");
+      appendGroup("Popular", popular, "popular");
+      appendGroup("All currencies", state.codes, "all");
     } else {
       const matches = [];
       for (const code of state.codes) {
@@ -922,11 +932,34 @@
       ui.activeOptionIndex = 0;
     }
     setActiveOption(ui.activeOptionIndex, false);
+    announceCurrencyCount(trimmed, query.trim(), ui.visibleOptions.length);
+  }
+
+  function announceCurrencyCount(trimmed, rawQuery, count) {
+    clearTimeout(ui.statusTimer);
+    const updateStatus = () => {
+      if (!trimmed) {
+        els.currencyStatus.textContent = `${state.codes.length} currencies available`;
+      } else if (count === 0) {
+        els.currencyStatus.textContent = `No currencies matching ${rawQuery}`;
+      } else if (count === 1) {
+        els.currencyStatus.textContent = "1 currency found";
+      } else {
+        els.currencyStatus.textContent = `${count} currencies found`;
+      }
+    };
+
+    if (!trimmed) {
+      updateStatus();
+    } else {
+      ui.statusTimer = setTimeout(updateStatus, 220);
+    }
   }
 
   function setActiveOption(index, scroll = true) {
     if (ui.visibleOptions.length === 0) {
       els.currencySearch.removeAttribute("aria-activedescendant");
+      els.currencyList.removeAttribute("aria-activedescendant");
       return;
     }
 
@@ -937,8 +970,34 @@
     ui.activeOptionIndex = clamped;
     const activeEl = ui.visibleOptions[clamped];
     els.currencySearch.setAttribute("aria-activedescendant", activeEl.id);
+    els.currencyList.setAttribute("aria-activedescendant", activeEl.id);
     if (scroll) {
       activeEl.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function handleListboxTypeAhead(char) {
+    clearTimeout(ui.typeAheadTimer);
+    ui.typeAhead += char.toLowerCase();
+    ui.typeAheadTimer = setTimeout(() => {
+      ui.typeAhead = "";
+    }, 700);
+
+    const startIndex = Math.max(0, ui.activeOptionIndex);
+    const total = ui.visibleOptions.length;
+    for (let offset = 0; offset < total; offset++) {
+      const index = (startIndex + offset) % total;
+      const option = ui.visibleOptions[index];
+      const code = option.dataset.code || "";
+      const info = state.currencies.get(code);
+      if (
+        info &&
+        (info.code.toLowerCase().startsWith(ui.typeAhead) ||
+          info.name.toLowerCase().startsWith(ui.typeAhead))
+      ) {
+        setActiveOption(index, true);
+        return;
+      }
     }
   }
 
@@ -957,12 +1016,17 @@
 
     trigger.setAttribute("aria-expanded", "true");
     otherTrigger.setAttribute("aria-expanded", "false");
+    els.currencySearch.setAttribute("aria-expanded", "true");
     els.popoverTitle.textContent =
       target === "from" ? "Select source currency" : "Select destination currency";
 
     els.currencySearch.value = "";
     renderCurrencyOptions("");
 
+    if (els.shell) {
+      els.shell.inert = true;
+      els.shell.setAttribute("aria-hidden", "true");
+    }
     els.popoverBackdrop.hidden = false;
     els.popover.hidden = false;
     setBodyScrollLock(true);
@@ -989,9 +1053,14 @@
 
     els.fromTrigger.setAttribute("aria-expanded", "false");
     els.toTrigger.setAttribute("aria-expanded", "false");
+    els.currencySearch.setAttribute("aria-expanded", "false");
     els.popoverBackdrop.classList.remove("is-open");
     els.popover.classList.remove("is-open");
     setBodyScrollLock(false);
+    if (els.shell) {
+      els.shell.inert = false;
+      els.shell.removeAttribute("aria-hidden");
+    }
 
     clearTimeout(ui.closeTimer);
     ui.closeTimer = setTimeout(() => {
@@ -1173,12 +1242,59 @@
       if (active && active.dataset.code) {
         selectCurrency(active.dataset.code);
       }
-    } else if (event.key === "Escape" || event.key === "Tab") {
+    } else if (event.key === "Escape") {
       event.preventDefault();
       closePopover(true);
     }
   });
 
+  els.currencyList.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveOption(ui.activeOptionIndex + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveOption(ui.activeOptionIndex - 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActiveOption(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActiveOption(ui.visibleOptions.length - 1);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const active = ui.visibleOptions[ui.activeOptionIndex];
+      if (active && active.dataset.code) {
+        selectCurrency(active.dataset.code);
+      }
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closePopover(true);
+    } else if (/^[a-z0-9]$/i.test(event.key) && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      handleListboxTypeAhead(event.key);
+    }
+  });
+
+  els.popover.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+
+    const focusables = [els.currencySearch, els.popoverClose, els.currencyList].filter(Boolean);
+    if (focusables.length === 0) return;
+
+    const currentIndex = focusables.indexOf(document.activeElement);
+    event.preventDefault();
+    if (currentIndex === -1) {
+      focusables[0].focus();
+      return;
+    }
+    const nextIndex = event.shiftKey
+      ? (currentIndex - 1 + focusables.length) % focusables.length
+      : (currentIndex + 1) % focusables.length;
+    focusables[nextIndex].focus();
+  });
+
+  els.popoverClose.addEventListener("click", () => closePopover(true));
   els.popoverBackdrop.addEventListener("click", () => closePopover(true));
 
   document.addEventListener("keydown", (event) => {

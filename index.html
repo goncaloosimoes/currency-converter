@@ -129,6 +129,7 @@
                 aria-controls="currency-popover"
                 disabled
               >
+                <span class="sr-only">Source currency: </span>
                 <span class="currency-badge" id="from-badge" aria-hidden="true">$</span>
                 <span class="currency-info">
                   <span class="currency-code" id="from-code">USD</span>
@@ -149,7 +150,23 @@
               </button>
             </div>
 
-            <p class="field-error" id="amount-error" role="alert" hidden></p>
+            <p class="field-error" id="amount-error" role="alert" hidden>
+              <svg
+                class="error-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5" />
+                <path d="M12 16.5h.01" />
+              </svg>
+              <span id="amount-error-text"></span>
+            </p>
           </section>
 
           <div class="instrument-divider">
@@ -178,11 +195,7 @@
             </button>
           </div>
 
-          <section
-            class="pane pane-to"
-            aria-label="Converted amount and currency"
-            aria-live="polite"
-          >
+          <section class="pane pane-to" aria-label="Converted amount and currency">
             <div class="pane-top">
               <span class="pane-label">To</span>
               <button
@@ -225,7 +238,7 @@
             <div class="pane-row">
               <div class="value-field result-field">
                 <span class="currency-prefix" id="result-symbol" aria-hidden="true">€</span>
-                <output id="result" class="result-value" for="amount">—</output>
+                <output id="result" class="result-value" for="amount" aria-atomic="true">—</output>
               </div>
 
               <button
@@ -237,6 +250,7 @@
                 aria-controls="currency-popover"
                 disabled
               >
+                <span class="sr-only">Destination currency: </span>
                 <span class="currency-badge" id="to-badge" aria-hidden="true">€</span>
                 <span class="currency-info">
                   <span class="currency-code" id="to-code">EUR</span>
@@ -295,34 +309,66 @@
     >
       <div class="popover-header">
         <span id="popover-title" class="sr-only">Select currency</span>
-        <div class="search-wrap">
-          <svg
-            class="search-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="popover-search-row">
+          <div class="search-wrap">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="currency-search"
+              class="search-input"
+              type="search"
+              role="combobox"
+              placeholder="Search currency or code"
+              aria-label="Search currency or code"
+              autocomplete="off"
+              spellcheck="false"
+              aria-autocomplete="list"
+              aria-expanded="true"
+              aria-controls="currency-list"
+            />
+            <kbd class="keycap" aria-hidden="true">Esc</kbd>
+          </div>
+          <button
+            id="popover-close"
+            class="popover-close"
+            type="button"
+            aria-label="Close currency selector"
           >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            id="currency-search"
-            class="search-input"
-            type="search"
-            placeholder="Search currency or code"
-            autocomplete="off"
-            spellcheck="false"
-            aria-autocomplete="list"
-            aria-controls="currency-list"
-          />
-          <kbd class="keycap">Esc</kbd>
+            <svg
+              class="close-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
+        <div id="currency-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </div>
-      <div id="currency-list" class="currency-list" role="listbox" tabindex="-1"></div>
+      <div
+        id="currency-list"
+        class="currency-list"
+        role="listbox"
+        aria-label="Currencies"
+        tabindex="-1"
+      ></div>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
