@@ -57,6 +57,12 @@ html {
   text-size-adjust: 100%;
 }
 
+html.has-popover-open,
+body.has-popover-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   min-height: 100svh;
@@ -905,6 +911,7 @@ body {
   inset: 0;
   z-index: 40;
   background: rgb(17 18 20 / 28%);
+  touch-action: none;
   opacity: 0;
   transition: opacity 180ms var(--ease);
 }
@@ -921,7 +928,7 @@ body {
   position: fixed;
   z-index: 50;
   width: min(380px, calc(100vw - 24px));
-  max-height: min(440px, calc(100svh - 32px));
+  max-height: min(440px, calc(100dvh - 32px));
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -946,6 +953,7 @@ body {
 }
 
 .popover-header {
+  flex: 0 0 auto;
   padding: 12px;
   border-bottom: 1px solid var(--line);
 }
@@ -1010,7 +1018,11 @@ body {
 
 .currency-list {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 8px;
   scroll-padding: 8px;
 }
@@ -1242,10 +1254,19 @@ body {
   }
 
   .currency-popover {
-    inset: auto 12px 12px !important;
-    width: auto;
-    max-height: 72svh;
-    border-radius: 16px;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    transform: translateY(16px);
+  }
+
+  .currency-popover.is-open {
+    transform: translateY(0);
   }
 
   .keycap {

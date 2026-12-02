@@ -742,12 +742,35 @@
 
   /* --------------------------- currency popover --------------------------- */
 
+  function isMobileLayout() {
+    return window.innerWidth <= 560;
+  }
+
+  function shouldAutoFocusSearch() {
+    return !isMobileLayout() && !window.matchMedia("(pointer: coarse)").matches;
+  }
+
+  function setBodyScrollLock(locked) {
+    document.documentElement.classList.toggle("has-popover-open", locked);
+    document.body.classList.toggle("has-popover-open", locked);
+  }
+
   function positionPopover(trigger) {
-    if (window.innerWidth <= 560) {
-      els.popover.style.left = "";
-      els.popover.style.top = "";
-      els.popover.style.bottom = "";
-      els.popover.style.maxHeight = "";
+    if (isMobileLayout()) {
+      const vv = window.visualViewport;
+      if (vv) {
+        const keyboardOffset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        const maxSheetHeight = Math.max(200, Math.floor(vv.height * 0.85));
+        els.popover.style.left = "";
+        els.popover.style.top = "";
+        els.popover.style.bottom = `${Math.round(keyboardOffset)}px`;
+        els.popover.style.maxHeight = `${maxSheetHeight}px`;
+      } else {
+        els.popover.style.left = "";
+        els.popover.style.top = "";
+        els.popover.style.bottom = "";
+        els.popover.style.maxHeight = "";
+      }
       return;
     }
 
@@ -942,12 +965,17 @@
 
     els.popoverBackdrop.hidden = false;
     els.popover.hidden = false;
+    setBodyScrollLock(true);
     positionPopover(trigger);
 
     requestAnimationFrame(() => {
       els.popoverBackdrop.classList.add("is-open");
       els.popover.classList.add("is-open");
-      els.currencySearch.focus({ preventScroll: true });
+      if (shouldAutoFocusSearch()) {
+        els.currencySearch.focus({ preventScroll: true });
+      } else {
+        els.currencyList.focus({ preventScroll: true });
+      }
       if (ui.activeOptionIndex >= 0 && ui.visibleOptions[ui.activeOptionIndex]) {
         ui.visibleOptions[ui.activeOptionIndex].scrollIntoView({ block: "center" });
       }
@@ -963,12 +991,17 @@
     els.toTrigger.setAttribute("aria-expanded", "false");
     els.popoverBackdrop.classList.remove("is-open");
     els.popover.classList.remove("is-open");
+    setBodyScrollLock(false);
 
     clearTimeout(ui.closeTimer);
     ui.closeTimer = setTimeout(() => {
       if (ui.activeTarget === null) {
         els.popoverBackdrop.hidden = true;
         els.popover.hidden = true;
+        els.popover.style.left = "";
+        els.popover.style.top = "";
+        els.popover.style.bottom = "";
+        els.popover.style.maxHeight = "";
       }
     }, 170);
 
@@ -1176,6 +1209,17 @@
       positionPopover(trigger);
     }
   });
+
+  if (window.visualViewport) {
+    const syncViewportSheet = () => {
+      if (!els.popover.hidden && ui.activeTarget && isMobileLayout()) {
+        const trigger = ui.activeTarget === "from" ? els.fromTrigger : els.toTrigger;
+        positionPopover(trigger);
+      }
+    };
+    window.visualViewport.addEventListener("resize", syncViewportSheet);
+    window.visualViewport.addEventListener("scroll", syncViewportSheet);
+  }
 
   /* ---------------------------------- init -------------------------------- */
 
