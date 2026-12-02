@@ -176,12 +176,18 @@
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleString(undefined, {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return {
+      short: new Intl.DateTimeFormat(undefined, {
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date),
+      full: new Intl.DateTimeFormat(undefined, {
+        dateStyle: "full",
+        timeStyle: "short",
+      }).format(date),
+    };
   }
 
   function roundToCents(value) {
@@ -520,16 +526,28 @@
   }
 
   function updateMeta() {
+    els.metaLine.removeAttribute("title");
+    els.metaLine.removeAttribute("aria-label");
     if (!state.rates) {
       els.metaLine.textContent =
         state.status === "error" ? "Exchange rates unavailable" : "Fetching latest rates…";
       return;
     }
     const updated = formatUpdated(state.updated);
-    const parts = [state.sourceName];
-    if (updated) parts.push(`Updated ${updated}`);
-    if (state.status === "cached") parts.push("saved on device");
-    els.metaLine.textContent = parts.join(" · ");
+    const displayParts = [state.sourceName];
+    const accessibleParts = [state.sourceName];
+    if (updated) {
+      displayParts.push(`Updated ${updated.short}`);
+      accessibleParts.push(`Updated ${updated.full}`);
+    }
+    if (state.status === "cached") {
+      displayParts.push("saved on device");
+      accessibleParts.push("saved on device");
+    }
+    els.metaLine.textContent = displayParts.join(" · ");
+    const accessibleLabel = accessibleParts.join(" · ");
+    els.metaLine.title = accessibleLabel;
+    els.metaLine.setAttribute("aria-label", accessibleLabel);
   }
 
   /* --------------------------------- input -------------------------------- */
@@ -668,10 +686,25 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "pair-btn";
-      if (state.from === from && state.to === to) {
+      const isActive = state.from === from && state.to === to;
+      btn.setAttribute("aria-pressed", String(isActive));
+      if (isActive) {
         btn.classList.add("is-active");
       }
       btn.disabled = !state.populated;
+
+      const checkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      checkSvg.setAttribute("class", "pair-check");
+      checkSvg.setAttribute("viewBox", "0 0 24 24");
+      checkSvg.setAttribute("fill", "none");
+      checkSvg.setAttribute("stroke", "currentColor");
+      checkSvg.setAttribute("stroke-width", "1.75");
+      checkSvg.setAttribute("stroke-linecap", "round");
+      checkSvg.setAttribute("stroke-linejoin", "round");
+      checkSvg.setAttribute("aria-hidden", "true");
+      const checkPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      checkPath.setAttribute("d", "m5 12 5 5L20 7");
+      checkSvg.appendChild(checkPath);
 
       const fromSpan = document.createElement("span");
       fromSpan.textContent = from;
@@ -681,7 +714,7 @@
       const toSpan = document.createElement("span");
       toSpan.textContent = to;
 
-      btn.append(fromSpan, createArrowSvg(), srArrow, toSpan);
+      btn.append(checkSvg, fromSpan, createArrowSvg(), srArrow, toSpan);
       btn.addEventListener("click", () => {
         if (!state.populated) return;
         state.from = from;

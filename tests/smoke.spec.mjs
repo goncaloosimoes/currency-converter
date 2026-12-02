@@ -87,3 +87,18 @@ test("copies the result when its value is activated", async ({ page }) => {
   await expect(page.locator("#toast")).toHaveText("Copied to clipboard");
   await expect(page.locator("#copy")).toHaveAttribute("aria-label", "Copied");
 });
+
+test("announces the active frequent pair and localized full update date", async ({ page }) => {
+  const pairs = page.locator(".pair-btn");
+  await expect(pairs.nth(0)).toHaveAttribute("aria-pressed", "true");
+  await expect(pairs.nth(1)).toHaveAttribute("aria-pressed", "false");
+
+  await pairs.nth(1).click();
+  await expect(pairs.nth(0)).toHaveAttribute("aria-pressed", "false");
+  await expect(pairs.nth(1)).toHaveAttribute("aria-pressed", "true");
+
+  const meta = page.locator("#meta-line");
+  await expect(meta).toContainText("Updated");
+  await expect(meta).toHaveAttribute("title", /2026/);
+  await expect(meta).toHaveAttribute("aria-label", /2026/);
+});
