@@ -5,8 +5,8 @@
   "description": "Dependency-free client-side currency converter.",
   "scripts": {
     "lint:html": "html-validate index.html",
-    "lint:css": "stylelint styles.css",
-    "lint:js": "eslint app.js eslint.config.mjs playwright.config.mjs tests",
+    "lint:css": "stylelint src/styles.css",
+    "lint:js": "eslint src/app.js eslint.config.mjs playwright.config.mjs tests",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "format:check": "prettier --check .",
     "format": "prettier --write .",

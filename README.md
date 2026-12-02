@@ -1,11 +1,16 @@
-# Currency Converter
-
-<p align="center">
+<h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark_mode_256.jpg" />
-    <img src="assets/logo_light_mode_256.jpg" width="112" alt="Currency Converter logo" />
+    <img
+      src="assets/logo_light_mode_256.jpg"
+      width="40"
+      height="40"
+      alt=""
+      align="middle"
+    />
   </picture>
-</p>
+  Currency Converter
+</h1>
 
 A client-side currency converter built with vanilla HTML, CSS, and JavaScript. It needs no build step or runtime dependencies.
 
@@ -20,6 +25,21 @@ A client-side currency converter built with vanilla HTML, CSS, and JavaScript. I
 - Browse frequent pairs and recent conversions.
 - Uses live exchange rates, with a cached fallback for offline use.
 - Responsive desktop and mobile layouts, light and dark themes, keyboard shortcuts, and accessible controls.
+
+## Project structure
+
+```text
+.
+├── index.html
+├── src/
+│   ├── app.js
+│   └── styles.css
+├── assets/
+├── tests/
+└── .github/workflows/
+```
+
+The root `index.html` loads files directly from `src/`; no build step is required.
 
 ## Run locally
 

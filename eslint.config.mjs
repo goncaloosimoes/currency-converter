@@ -14,7 +14,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["app.js"],
+    files: ["src/app.js"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "script",
