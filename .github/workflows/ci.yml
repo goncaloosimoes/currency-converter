@@ -106,6 +106,8 @@ jobs:
         run: |
           mkdir -p .lhci-dist
           cp index.html styles.css app.js .lhci-dist/
+          mkdir -p .lhci-dist/assets
+          cp assets/logo_light_mode_256.jpg assets/logo_dark_mode_256.jpg .lhci-dist/assets/
 
       - name: Run Lighthouse CI audit
         uses: treosh/lighthouse-ci-action@v12

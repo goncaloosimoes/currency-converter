@@ -41,6 +41,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css app.js _site/
+          mkdir -p _site/assets
+          cp assets/logo_light_mode_256.jpg assets/logo_dark_mode_256.jpg _site/assets/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -60,5 +62,5 @@ jobs:
             echo "### GitHub Pages Deployment"
             echo ""
             echo "- **URL:** ${{ steps.deployment.outputs.page_url }}"
-            echo "- **Files published:** \`index.html\`, \`styles.css\`, \`app.js\`"
+            echo "- **Files published:** \`index.html\`, \`styles.css\`, \`app.js\`, \`assets/\`"
           } >> "$GITHUB_STEP_SUMMARY"

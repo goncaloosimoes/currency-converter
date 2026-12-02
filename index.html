@@ -27,21 +27,10 @@
     <div class="shell">
       <header class="app-header">
         <div class="brand">
-          <svg
-            class="brand-mark"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M7 8h10" />
-            <path d="m14 5 3 3-3 3" />
-            <path d="M17 16H7" />
-            <path d="m10 13-3 3 3 3" />
-          </svg>
+          <picture class="brand-mark" aria-hidden="true">
+            <source srcset="assets/logo_dark_mode_256.jpg" media="(prefers-color-scheme: dark)" />
+            <img src="assets/logo_light_mode_256.jpg" alt="" width="32" height="32" />
+          </picture>
           <h1 class="app-title">Currency Converter</h1>
         </div>
 

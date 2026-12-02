@@ -1,5 +1,12 @@
 # Currency Converter
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dark_mode_256.jpg" />
+    <img src="assets/logo_light_mode_256.jpg" width="112" alt="Currency Converter logo" />
+  </picture>
+</p>
+
 A client-side currency converter built with vanilla HTML, CSS, and JavaScript. It needs no build step or runtime dependencies.
 
 [Open Currency Converter](https://goncaloosimoes.github.io/currency-converter/)

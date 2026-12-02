@@ -37,6 +37,20 @@ test("converts the default amount on load", async ({ page }) => {
   await expect(page.locator("#rate-line")).toHaveText("1 USD = 0.92 EUR");
 });
 
+test("uses a logo that matches the selected color scheme", async ({ page }) => {
+  const logo = page.locator(".brand-mark img");
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect
+    .poll(() => logo.evaluate((image) => image.currentSrc))
+    .toContain("logo_light_mode_256.jpg");
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect
+    .poll(() => logo.evaluate((image) => image.currentSrc))
+    .toContain("logo_dark_mode_256.jpg");
+});
+
 test("rejects non-numeric characters with inline validation", async ({ page }) => {
   await page.locator("#amount").fill("12abc");
 
