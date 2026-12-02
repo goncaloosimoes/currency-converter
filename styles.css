@@ -1472,11 +1472,67 @@ body.has-popover-open .toast.is-visible {
   }
 }
 
+@media (width <= 480px) {
+  .pane-top {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+
+  .copy-btn {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+  }
+
+  .result-value {
+    appearance: none;
+    padding: 4px 0;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .result-value:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .result-value:disabled {
+    cursor: default;
+  }
+
+  .result-value:active:not(:disabled) {
+    color: var(--accent);
+  }
+
+  .swap-btn {
+    left: 50%;
+    right: auto;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 4px var(--surface),
+      0 0 0 5px var(--line);
+  }
+
+  .swap-btn:active:not(:disabled) {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
 @media (width <= 380px) {
   .pane-row {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+  }
+
+  .instrument-divider {
+    height: 56px;
   }
 
   .currency-trigger {

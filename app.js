@@ -1208,6 +1208,7 @@
   });
 
   els.copy.addEventListener("click", copyResult);
+  els.result.addEventListener("click", copyResult);
   els.retry.addEventListener("click", fetchRates);
   els.status.addEventListener("click", () => {
     if (!state.refreshing) fetchRates();

@@ -238,7 +238,15 @@
             <div class="pane-row">
               <div class="value-field result-field">
                 <span class="currency-prefix" id="result-symbol" aria-hidden="true">€</span>
-                <output id="result" class="result-value" for="amount" aria-atomic="true">—</output>
+                <button
+                  id="result"
+                  class="result-value"
+                  type="button"
+                  aria-label="Copy converted amount"
+                  disabled
+                >
+                  —
+                </button>
               </div>
 
               <button
